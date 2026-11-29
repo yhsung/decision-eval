@@ -10,7 +10,7 @@
 
 Artificial Analysis（AA）Decision Index v2.1 是**方法論透明度異常高、但獨立性與統計嚴謹度中等**的評測。可信的是「同版本內的相對排序趨勢」；不可信的是「絕對分數、1 分之內的名次、跨版本比較、45% 私有題的可重現性」。它適合作為選型起點，不適合作為驗收依據。
 
-公開資料集方面，本次 survey 区分为「已可取得題目與標籤」与「僅論文／發布狀態未確認」兩组；首選仅放前者。TypedBench 与 OmniDecisionBench 目前均不可直接使用。
+公開資料集方面，本次 survey 區分為「已可取得題目與標籤」與「僅論文／發布狀態未確認」兩組；首選僅放前者。TypedBench 與 OmniDecisionBench 目前均不可直接使用。
 
 ---
 
@@ -80,7 +80,7 @@ Artificial Analysis（AA）Decision Index v2.1 是**方法論透明度異常高�
 
 - **加分**：AA 發現缺陷就修，並在方法論留下具體原因。
 - **強化不可比**：連 Symmetry 的變體定義都換了，v2 與 v2.1 的 Symmetry 分數與總分不但因量表不同不可比，連「一致性」的定義都不同。
-- **關鍵取捨**：外部研究顯示 label-swapping／wording flip 正是決策模型最脆弱之處。AA v2.1 為了 integrity 拿掉標籤互換，改測小幅措辭改寫——這讓 v2.1 的 Symmetry 更像表面鲁棒性，**反而不再覆蓋外部證據指出的最嚴重失效模式**。
+- **關鍵取捨**：外部研究顯示 label-swapping／wording flip 正是決策模型最脆弱之處。AA v2.1 為了 integrity 拿掉標籤互換，改測小幅措辭改寫——這讓 v2.1 的 Symmetry 更像表面魯棒性，**反而不再覆蓋外部證據指出的最嚴重失效模式**。
 
 ### 2.4 使用建議
 
@@ -97,7 +97,7 @@ Artificial Analysis（AA）Decision Index v2.1 是**方法論透明度異常高�
 
 ## 3. 公開評測資料集
 
-分組依據：**A 組已可取得題目與標籤**；**B 組只有論文或發布狀態未確認**。首選仅放 A 組。
+分組依據：**A 組已可取得題目與標籤**；**B 組只有論文或發布狀態未確認**。首選僅放 A 組。
 
 ### 3.1 A 組：已可取得題目與標籤（首選）
 
@@ -107,9 +107,10 @@ Artificial Analysis（AA）Decision Index v2.1 是**方法論透明度異常高�
 |---|---|---|---|
 | **System One Bench** | 3,250 text cases／4,850 decisions + 1,200 image；16+6 datasets；EN/FR/AR | GitHub repo 含 frozen `data.lock.json` 與 build scripts；code Apache-2.0、results CC BY 4.0 | 95% CI、異常高分旗標、多語、視覺 |
 | **typed-decisions** | 400 test cases／2,000 decisions；4 workflows；train 各 300 | HF dataset parquet，`load_dataset` 直接取；public predictions 可 rescore | 自己跑、KL／Brier／ECE 重算 |
-| **S1MB** | 137 benchmarks、14,009 cases、26,269 judgments、106 subsets | HF dataset + code + results + leaderboard 全公開 | 廣度、泛化；注意 train/eval 有 77 個 subset 名稱重疊 |
+| **S1MB** | 137 benchmarks、14,009 cases、26,269 judgments、106 subsets；23 模型；快照 2026-09-30 | HF dataset + code + results + leaderboard 全公開 | 廣度、泛化；caveat 見表下註記 |
 | **DecisionBench** | 43 tasks、23,900 rows、28 domains；22,700 applied + 1,200 reasoning | HF dataset pinned revision；row-level evidence + results repo | task-level 診斷、推理 track |
 | **system-one-model-benchmark** | 160 cases、31 templates、10 controls、11 ambiguity | GitHub committed `cases.jsonl` + SHA-256；Apache-2.0 | ambiguity、high-confidence errors |
+> **S1MB caveat**：作者自述其自身模型 bekko-system-one-v0 的訓練 manifest 與 S1MB 評測 manifest 有 77 個 subset 名稱重疊。這是作者對自己模型訓練背景的揭露，不是 S1MB benchmark 本身的 train/eval 污染。
 
 #### 通用公開資料集
 
